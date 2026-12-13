@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: volunteer-hub
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/meta
+    envVars:
+      - key: MANUAL_AUDIT
+        value: "0"
+      - key: AI_REVIEW_BASE_URL
+        value: https://api.siliconflow.cn/v1
+      - key: AI_REVIEW_MODEL
+        value: deepseek-ai/DeepSeek-V4.1-Flash
+      - key: AI_REVIEW_API_KEY
+        sync: false
